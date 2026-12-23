@@ -1,8 +1,8 @@
 import fs from "fs"
 import path from "path"
 import { parse } from "csv-parse/sync"
+import { getCloudflareContext } from "@opennextjs/cloudflare"
 
-// Define types for our data
 export interface Province {
   id: string
   name: string
@@ -26,127 +26,144 @@ export interface Village {
   name: string
 }
 
-// Function to read and parse CSV files
-function readCSV<T>(filePath: string): T[] {
-  const fullPath = path.join(process.cwd(), filePath)
-  const fileContent = fs.readFileSync(fullPath, "utf8")
+async function readCSV<T>(fileName: string, origin?: string): Promise<T[]> {
+  let fileContent: string | null = null
+
+  // 1. Cloudflare Workers Static Assets binding (fast in-process fetch)
+  try {
+    const { env } = await getCloudflareContext({ async: true })
+    if (env?.ASSETS) {
+      const res = await env.ASSETS.fetch(new Request(`https://assets.local/data/${fileName}`))
+      if (res.ok) {
+        fileContent = await res.text()
+      }
+    }
+  } catch {
+    // Fallback when running outside Cloudflare Workers (local dev / Node / Vercel)
+  }
+
+  // 2. Local filesystem fallback
+  if (!fileContent) {
+    try {
+      const fullPath = path.join(process.cwd(), "public", "data", fileName)
+      if (fs.existsSync(fullPath)) {
+        fileContent = fs.readFileSync(fullPath, "utf8")
+      }
+    } catch {
+      // Ignore fs errors in restricted runtimes
+    }
+  }
+
+  // 3. HTTP fallback via request origin
+  if (!fileContent && origin) {
+    const res = await fetch(`${origin}/data/${fileName}`)
+    if (res.ok) {
+      fileContent = await res.text()
+    }
+  }
+
+  if (!fileContent) {
+    throw new Error(`Unable to load dataset: ${fileName}`)
+  }
+
   return parse(fileContent, {
     columns: true,
     skip_empty_lines: true,
   }) as T[]
 }
 
-// Cache the data to avoid reading the files multiple times
 let provincesCache: Province[] | null = null
 let citiesCache: City[] | null = null
 let districtsCache: District[] | null = null
 let villagesCache: Village[] | null = null
 
-// Get all provinces
-export function getProvinces(): Province[] {
+export async function getProvinces(origin?: string): Promise<Province[]> {
   if (!provincesCache) {
-    provincesCache = readCSV<Province>("public/data/provinces.csv")
+    provincesCache = await readCSV<Province>("provinces.csv", origin)
   }
   return provincesCache
 }
 
-// Get sorted provinces by name
-export function getSortedProvincesByName(): Province[] {
-  const provinces = getProvinces()
-  return [...provinces].sort((a, b) => 
-    a.name.toLowerCase().localeCompare(b.name.toLowerCase(), 'id')
+export async function getSortedProvincesByName(origin?: string): Promise<Province[]> {
+  const provinces = await getProvinces(origin)
+  return [...provinces].sort((a, b) =>
+    a.name.toLowerCase().localeCompare(b.name.toLowerCase(), "id")
   )
 }
 
-// Get all cities
-export function getCities(): City[] {
+export async function getCities(origin?: string): Promise<City[]> {
   if (!citiesCache) {
-    citiesCache = readCSV<City>("public/data/cities.csv")
+    citiesCache = await readCSV<City>("cities.csv", origin)
   }
   return citiesCache
 }
 
-// Get cities by province ID
-export function getCitiesByProvinceId(provinceId: string): City[] {
-  const cities = getCities()
+export async function getCitiesByProvinceId(provinceId: string, origin?: string): Promise<City[]> {
+  const cities = await getCities(origin)
   return cities.filter((city) => city.provinceId === provinceId)
 }
 
-// Get sorted cities by province ID and name
-export function getSortedCitiesByProvinceId(provinceId: string): City[] {
-  const cities = getCitiesByProvinceId(provinceId)
-  return [...cities].sort((a, b) => 
-    a.name.toLowerCase().localeCompare(b.name.toLowerCase(), 'id')
+export async function getSortedCitiesByProvinceId(provinceId: string, origin?: string): Promise<City[]> {
+  const cities = await getCitiesByProvinceId(provinceId, origin)
+  return [...cities].sort((a, b) =>
+    a.name.toLowerCase().localeCompare(b.name.toLowerCase(), "id")
   )
 }
 
-// Get all districts
-export function getDistricts(): District[] {
+export async function getDistricts(origin?: string): Promise<District[]> {
   if (!districtsCache) {
-    districtsCache = readCSV<District>("public/data/districts.csv")
+    districtsCache = await readCSV<District>("districts.csv", origin)
   }
   return districtsCache
 }
 
-// Get districts by city ID
-export function getDistrictsByCityId(cityId: string): District[] {
-  const districts = getDistricts()
+export async function getDistrictsByCityId(cityId: string, origin?: string): Promise<District[]> {
+  const districts = await getDistricts(origin)
   return districts.filter((district) => district.cityId === cityId)
 }
 
-// Get sorted districts by city ID and name
-export function getSortedDistrictsByCityId(cityId: string): District[] {
-  const districts = getDistrictsByCityId(cityId)
-  return [...districts].sort((a, b) => 
-    a.name.toLowerCase().localeCompare(b.name.toLowerCase(), 'id')
+export async function getSortedDistrictsByCityId(cityId: string, origin?: string): Promise<District[]> {
+  const districts = await getDistrictsByCityId(cityId, origin)
+  return [...districts].sort((a, b) =>
+    a.name.toLowerCase().localeCompare(b.name.toLowerCase(), "id")
   )
 }
 
-// Get all villages
-export function getVillages(): Village[] {
+export async function getVillages(origin?: string): Promise<Village[]> {
   if (!villagesCache) {
-    villagesCache = readCSV<Village>("public/data/villages.csv")
+    villagesCache = await readCSV<Village>("villages.csv", origin)
   }
   return villagesCache
 }
 
-// Get villages by district ID
-export function getVillagesByDistrictId(districtId: string): Village[] {
-  const villages = getVillages()
+export async function getVillagesByDistrictId(districtId: string, origin?: string): Promise<Village[]> {
+  const villages = await getVillages(origin)
   return villages.filter((village) => village.districtId === districtId)
 }
 
-// Get sorted villages by district ID and name
-export function getSortedVillagesByDistrictId(districtId: string): Village[] {
-  const villages = getVillagesByDistrictId(districtId)
-  return [...villages].sort((a, b) => 
-    a.name.toLowerCase().localeCompare(b.name.toLowerCase(), 'id')
+export async function getSortedVillagesByDistrictId(districtId: string, origin?: string): Promise<Village[]> {
+  const villages = await getVillagesByDistrictId(districtId, origin)
+  return [...villages].sort((a, b) =>
+    a.name.toLowerCase().localeCompare(b.name.toLowerCase(), "id")
   )
 }
 
-// Get province by ID
-export function getProvinceById(id: string): Province | undefined {
-  const provinces = getProvinces()
+export async function getProvinceById(id: string, origin?: string): Promise<Province | undefined> {
+  const provinces = await getProvinces(origin)
   return provinces.find((province) => province.id === id)
 }
 
-// Get city by ID
-export function getCityById(cityId: string): City | undefined {
-  const cities = getCities()
+export async function getCityById(cityId: string, origin?: string): Promise<City | undefined> {
+  const cities = await getCities(origin)
   return cities.find((city) => city.id === cityId)
 }
 
-// Get district by ID
-export function getDistrictById(id: string): District | undefined {
-  const districts = getDistricts()
+export async function getDistrictById(id: string, origin?: string): Promise<District | undefined> {
+  const districts = await getDistricts(origin)
   return districts.find((district) => district.id === id)
 }
 
-// Get village by ID
-export function getVillageById(id: string): Village | undefined {
-  const villages = getVillages()
+export async function getVillageById(id: string, origin?: string): Promise<Village | undefined> {
+  const villages = await getVillages(origin)
   return villages.find((village) => village.id === id)
 }
-
-
-
