@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = (
-    process.env.NEXT_PUBLIC_BASE_URL || "https://api-regional-indonesia.vercel.app"
+    process.env.NEXT_PUBLIC_BASE_URL || "https://indonesia-regional-api.rahmatw.my.id"
   ).replace(/\/$/, "")
 
   const lastModified = new Date()

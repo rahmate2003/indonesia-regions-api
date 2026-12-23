@@ -10,7 +10,7 @@ export default function Home() {
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold mb-4">Indonesia Regional API</h1>
           <p className="text-xl text-muted-foreground">
-          API lengkap untuk data wilayah administratif Indonesia, meliputi 38 provinsi, kota/kabupaten, kecamatan, dan desa/kelurahan.
+            API lengkap untuk data wilayah administratif Indonesia (Kepmendagri terbaru): 38 provinsi, 514 kota/kabupaten, 7.285 kecamatan, dan 83.762 desa/kelurahan.
           </p>
           <div className="flex justify-center gap-4 mt-6">
             <Button asChild>
@@ -35,6 +35,9 @@ export default function Home() {
               <ul className="space-y-2">
                 <li>
                   <code className="bg-muted p-1 rounded">/api/provinces</code> - Get all provinces
+                </li>
+                <li>
+                  <code className="bg-muted p-1 rounded">/api/provinces/{"{provinceId}"}</code> - Get province by ID
                 </li>
                 <li>
                   <code className="bg-muted p-1 rounded">/api/cities/{"{provinceId}"}</code> - Get cities by province ID
@@ -86,7 +89,7 @@ fetch('/api/districts/1101')
   .catch(error => console.error('Error:', error));
 
 // Get villages by district ID
-fetch('/api/villages/1101010')
+fetch('/api/villages/110101')
   .then(response => response.json())
   .then(data => console.log(data))
   .catch(error => console.error('Error:', error));`}</code>
@@ -118,7 +121,7 @@ axios.get('/api/districts/1101')
   .catch(error => console.error('Error:', error));
 
 // Get villages by district ID
-axios.get('/api/villages/1101010')
+axios.get('/api/villages/110101')
   .then(response => console.log(response.data))
   .catch(error => console.error('Error:', error));`}</code>
                   </pre>
@@ -171,7 +174,7 @@ $.ajax({
 
 // Get villages by district ID
 $.ajax({
-  url: '/api/villages/1101010',
+  url: '/api/villages/110101',
   method: 'GET',
   success: function(data) {
     console.log(data);

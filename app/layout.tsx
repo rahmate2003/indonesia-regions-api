@@ -10,7 +10,7 @@ import { ScrollToTop } from "@/components/scroll-to-top"
 const inter = Inter({ subsets: ["latin"], display: "swap" })
 
 const baseUrl = (
-  process.env.NEXT_PUBLIC_BASE_URL || "https://api-regional-indonesia.vercel.app"
+  process.env.NEXT_PUBLIC_BASE_URL || "https://indonesia-regional-api.rahmatw.my.id"
 ).replace(/\/$/, "")
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | Indonesia Regional API",
   },
   description:
-    "API RESTful gratis dan lengkap untuk data wilayah administratif Indonesia: 38 provinsi, 514 kota/kabupaten, 7.201 kecamatan, dan 83.436 desa/kelurahan dalam format JSON.",
+    "API RESTful gratis dan lengkap untuk data wilayah administratif Indonesia (Kepmendagri terbaru): 38 provinsi, 514 kota/kabupaten, 7.285 kecamatan, dan 83.762 desa/kelurahan dalam format JSON.",
   keywords: [
     "Indonesia API",
     "API wilayah Indonesia",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Indonesia Regional API | Data 38 Provinsi, Kota, Kecamatan & Desa",
     description:
-      "API RESTful gratis dan cepat untuk data wilayah administratif Indonesia meliputi 38 provinsi, 514 kota/kabupaten, 7.201 kecamatan, dan 83.436 desa/kelurahan.",
+      "API RESTful gratis dan cepat untuk data wilayah administratif Indonesia meliputi 38 provinsi, 514 kota/kabupaten, 7.285 kecamatan, dan 83.762 desa/kelurahan.",
     url: baseUrl,
     siteName: "Indonesia Regional API",
     locale: "id_ID",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Indonesia Regional API | Data Wilayah Administratif Indonesia",
     description:
-      "API gratis data 38 provinsi, 514 kota/kabupaten, 7.201 kecamatan, dan 83.436 desa/kelurahan di Indonesia.",
+      "API gratis data 38 provinsi, 514 kota/kabupaten, 7.285 kecamatan, dan 83.762 desa/kelurahan di Indonesia.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -105,7 +105,7 @@ const jsonLd = {
       url: baseUrl,
       name: "Indonesia Regional API",
       description:
-        "API RESTful lengkap untuk data wilayah administratif Indonesia (38 provinsi, 514 kota/kabupaten, 7.201 kecamatan, dan 83.436 desa/kelurahan).",
+        "API RESTful lengkap untuk data wilayah administratif Indonesia (38 provinsi, 514 kota/kabupaten, 7.285 kecamatan, dan 83.762 desa/kelurahan).",
       inLanguage: "id-ID",
     },
     {
@@ -132,7 +132,7 @@ const jsonLd = {
       "@id": `${baseUrl}/#dataset`,
       name: "Dataset Wilayah Administratif Indonesia (38 Provinsi)",
       description:
-        "Dataset terstruktur wilayah administratif Indonesia meliputi 38 provinsi, 514 kota/kabupaten, 7.201 kecamatan, dan 83.436 desa/kelurahan berdasarkan BPS & Kemendagri.",
+        "Dataset terstruktur wilayah administratif Indonesia meliputi 38 provinsi, 514 kota/kabupaten, 7.285 kecamatan, dan 83.762 desa/kelurahan berdasarkan Kepmendagri terbaru.",
       url: baseUrl,
       license: "https://opensource.org/licenses/MIT",
       inLanguage: "id-ID",

@@ -2,11 +2,11 @@
 
 API lengkap untuk data wilayah administratif Indonesia, meliputi 38 provinsi, kota/kabupaten, kecamatan, dan desa/kelurahan.
 
-![Indonesia Regional API](https://api-regional-indonesia.vercel.app/api-preview.png)
+![Indonesia Regional API](https://indonesia-regional-api.rahmatw.my.id/og-image.png)
 
 ## 🌟 Fitur Utama
 
-- Data lengkap 38 provinsi, 514 kota/kabupaten, 7.201 kecamatan, dan 83.436 desa/kelurahan
+- Data lengkap Kepmendagri terbaru: 38 provinsi, 514 kota/kabupaten, 7.285 kecamatan, dan 83.762 desa/kelurahan
 - API RESTful dengan format JSON yang konsisten
 - Dokumentasi lengkap dan contoh penggunaan
 - Dioptimalkan untuk kecepatan dan keandalan
@@ -89,12 +89,12 @@ Contoh Respons:
     {
       "id": "1101",
       "provinceId": "11",
-      "name": "Kabupaten Simeulue"
+      "name": "Kabupaten Aceh Selatan"
     },
     {
       "id": "1102",
       "provinceId": "11",
-      "name": "Kabupaten Aceh Singkil"
+      "name": "Kabupaten Aceh Tenggara"
     }
     // ...
   ]
@@ -113,17 +113,17 @@ Contoh Respons:
 ```json
 {
   "status": true,
-  "message": "Districts in city Kabupaten Simeulue retrieved successfully",
+  "message": "Districts in city Kabupaten Aceh Selatan retrieved successfully",
   "data": [
     {
-      "id": "1101010",
+      "id": "110101",
       "cityId": "1101",
-      "name": "Teupah Selatan"
+      "name": "Bakongan"
     },
     {
-      "id": "1101020",
+      "id": "110102",
       "cityId": "1101",
-      "name": "Simeulue Timur"
+      "name": "Kluet Utara"
     }
     // ...
   ]
@@ -142,17 +142,17 @@ Contoh Respons:
 ```json
 {
   "status": true,
-  "message": "Villages in district Teupah Selatan retrieved successfully",
+  "message": "Villages in district Bakongan retrieved successfully",
   "data": [
     {
-      "id": "1101010001",
-      "districtId": "1101010",
-      "name": "Latiung"
+      "id": "1101012001",
+      "districtId": "110101",
+      "name": "Keude Bakongan"
     },
     {
-      "id": "1101010002",
-      "districtId": "1101010",
-      "name": "Labuhan Bajau"
+      "id": "1101012002",
+      "districtId": "110101",
+      "name": "Ujong Mangki"
     }
     // ...
   ]
@@ -165,12 +165,12 @@ Contoh Respons:
 
 ```javascript
 // Mendapatkan semua provinsi
-fetch("https://api-regional-indonesia.vercel.app/api/provinces")
+fetch("https://indonesia-regional-api.rahmatw.my.id/api/provinces")
   .then((response) => response.json())
   .then((data) => console.log(data));
 
 // Mendapatkan kota/kabupaten berdasarkan ID provinsi
-fetch("https://api-regional-indonesia.vercel.app/api/cities/11")
+fetch("https://indonesia-regional-api.rahmatw.my.id/api/cities/11")
   .then((response) => response.json())
   .then((data) => console.log(data));
 ```
@@ -180,12 +180,12 @@ fetch("https://api-regional-indonesia.vercel.app/api/cities/11")
 ```javascript
 // Mendapatkan semua provinsi
 axios
-  .get("https://api-regional-indonesia.vercel.app/api/provinces")
+  .get("https://indonesia-regional-api.rahmatw.my.id/api/provinces")
   .then((response) => console.log(response.data));
 
 // Mendapatkan kota/kabupaten berdasarkan ID provinsi
 axios
-  .get("https://api-regional-indonesia.vercel.app/api/cities/11")
+  .get("https://indonesia-regional-api.rahmatw.my.id/api/cities/11")
   .then((response) => console.log(response.data));
 ```
 

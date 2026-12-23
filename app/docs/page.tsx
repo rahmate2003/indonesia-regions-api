@@ -170,12 +170,12 @@ export default function DocsPage() {
     {
       "id": "1101",
       "provinceId": "11",
-      "name": "Kabupaten Simeulue"
+      "name": "Kabupaten Aceh Selatan"
     },
     {
       "id": "1102",
       "provinceId": "11",
-      "name": "Kabupaten Aceh Singkil"
+      "name": "Kabupaten Aceh Tenggara"
     },
     // ...
   ]
@@ -243,17 +243,17 @@ export default function DocsPage() {
                     <code>{`{
   "status": true,
   "statusCode": 200,
-  "message": "Districts in city Kabupaten Simeulue retrieved successfully",
+  "message": "Districts in city Kabupaten Aceh Selatan retrieved successfully",
   "data": [
     {
-      "id": "1101010",
+      "id": "110101",
       "cityId": "1101",
-      "name": "Teupah Selatan"
+      "name": "Bakongan"
     },
     {
-      "id": "1101020",
+      "id": "110102",
       "cityId": "1101",
-      "name": "Simeulue Timur"
+      "name": "Kluet Utara"
     },
     // ...
   ]
@@ -321,17 +321,17 @@ export default function DocsPage() {
                     <code>{`{
   "status": true,
   "statusCode": 200,
-  "message": "Villages in district Teupah Selatan retrieved successfully",
+  "message": "Villages in district Bakongan retrieved successfully",
   "data": [
     {
-      "id": "1101010001",
-      "districtId": "1101010",
-      "name": "Latiung"
+      "id": "1101012001",
+      "districtId": "110101",
+      "name": "Keude Bakongan"
     },
     {
-      "id": "1101010002",
-      "districtId": "1101010",
-      "name": "Labuhan Bajau"
+      "id": "1101012002",
+      "districtId": "110101",
+      "name": "Ujong Mangki"
     },
     // ...
   ]
