@@ -9,20 +9,6 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // Tambahkan sitemap dan robots.txt
-  async rewrites() {
-    return [
-      {
-        source: '/sitemap.xml',
-        destination: '/api/sitemap',
-      },
-      {
-        source: '/robots.txt',
-        destination: '/api/robots',
-      },
-    ]
-  },
 }
 
 export default nextConfig
-

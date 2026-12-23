@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center p-4 md:p-24">
+    <div className="flex min-h-screen flex-col items-center p-4 md:p-24">
       <div className="max-w-5xl w-full">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold mb-4">Indonesia Regional API</h1>
@@ -187,6 +187,6 @@ $.ajax({
           </Tabs>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

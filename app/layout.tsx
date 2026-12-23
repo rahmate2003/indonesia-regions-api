@@ -7,60 +7,56 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ScrollToTop } from "@/components/scroll-to-top"
 
-const inter = Inter({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"], display: "swap" })
+
+const baseUrl = (
+  process.env.NEXT_PUBLIC_BASE_URL || "https://api-regional-indonesia.vercel.app"
+).replace(/\/$/, "")
 
 export const metadata: Metadata = {
-  title: "Indonesia Regional API | Data 38 Provinsi, Kota, Kabupaten, Kecamatan, dan Desa",
-  description: "API lengkap dan terstruktur untuk data wilayah Indonesia meliputi 38 provinsi, kota/kabupaten, kecamatan, dan desa/kelurahan. Gratis, akurat, dan diperbarui secara berkala untuk kebutuhan pengembangan aplikasi Anda.",
+  title: {
+    default: "Indonesia Regional API | Data 38 Provinsi, Kota, Kabupaten, Kecamatan, dan Desa",
+    template: "%s | Indonesia Regional API",
+  },
+  description:
+    "API RESTful gratis dan lengkap untuk data wilayah administratif Indonesia: 38 provinsi, 514 kota/kabupaten, 7.201 kecamatan, dan 83.436 desa/kelurahan dalam format JSON.",
   keywords: [
-    "Indonesia API", 
-    "data wilayah Indonesia", 
-    "provinsi Indonesia", 
-    "kota Indonesia", 
-    "kabupaten Indonesia", 
-    "kecamatan Indonesia", 
-    "desa Indonesia", 
-    "kelurahan Indonesia", 
-    "regional data", 
-    "API wilayah", 
-    "data administratif", 
-    "kode wilayah", 
-    "REST API Indonesia", 
-    "JSON API", 
-    "developer tools Indonesia",
-    "API Wilayah Administratif Indonesia"
+    "Indonesia API",
+    "API wilayah Indonesia",
+    "data wilayah Indonesia",
+    "API provinsi Indonesia",
+    "API kota kabupaten Indonesia",
+    "API kecamatan desa kelurahan",
+    "kode wilayah Indonesia BPS Kemendagri",
+    "REST API wilayah Indonesia gratis",
+    "JSON API daerah Indonesia",
+    "Indonesia administrative divisions API",
   ],
-  authors: [
-    { name: "Rahmat", url: "https://rahmatw.my.id" }
-  ],
-  creator: "Rahmat",
+  authors: [{ name: "Rahmat Wahyudi", url: "https://rahmatw.my.id" }],
+  creator: "Rahmat Wahyudi",
   publisher: "Indonesia Regional API",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://api-regional-indonesia.vercel.app"),
+  metadataBase: new URL(baseUrl),
   alternates: {
     canonical: "/",
     languages: {
       "id-ID": "/",
-      "en-US": "/",
     },
   },
   icons: {
-    icon: '/favicon.svg',
-    shortcut: '/favicon.svg',
-    apple: '/favicon.svg',
-    other: {
-      rel: 'icon',
-      url: '/favicon.svg',
-    },
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
   },
   openGraph: {
-    title: "Indonesia Regional API | Data 38 Provinsi",
-    description: "API lengkap untuk data wilayah administratif Indonesia meliputi provinsi, kota/kabupaten, kecamatan, dan desa/kelurahan.",
-    url: "https://api-regional-indonesia.vercel.app",
+    title: "Indonesia Regional API | Data 38 Provinsi, Kota, Kecamatan & Desa",
+    description:
+      "API RESTful gratis dan cepat untuk data wilayah administratif Indonesia meliputi 38 provinsi, 514 kota/kabupaten, 7.201 kecamatan, dan 83.436 desa/kelurahan.",
+    url: baseUrl,
     siteName: "Indonesia Regional API",
     locale: "id_ID",
     type: "website",
@@ -69,14 +65,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Indonesia Regional API",
+        alt: "Indonesia Regional API - Data Wilayah Administratif Indonesia",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Indonesia Regional API | Data Wilayah Indonesia",
-    description: "API lengkap untuk data wilayah administratif Indonesia",
+    title: "Indonesia Regional API | Data Wilayah Administratif Indonesia",
+    description:
+      "API gratis data 38 provinsi, 514 kota/kabupaten, 7.201 kecamatan, dan 83.436 desa/kelurahan di Indonesia.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -87,6 +84,7 @@ export const metadata: Metadata = {
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
   verification: {
@@ -98,6 +96,61 @@ export const metadata: Metadata = {
   category: "Technology",
 }
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${baseUrl}/#website`,
+      url: baseUrl,
+      name: "Indonesia Regional API",
+      description:
+        "API RESTful lengkap untuk data wilayah administratif Indonesia (38 provinsi, 514 kota/kabupaten, 7.201 kecamatan, dan 83.436 desa/kelurahan).",
+      inLanguage: "id-ID",
+    },
+    {
+      "@type": "WebAPI",
+      "@id": `${baseUrl}/#api`,
+      name: "Indonesia Regional API",
+      url: baseUrl,
+      documentation: `${baseUrl}/docs`,
+      description:
+        "REST API publik gratis untuk mengambil data provinsi, kota/kabupaten, kecamatan, dan desa/kelurahan Indonesia dalam format JSON.",
+      provider: {
+        "@type": "Person",
+        name: "Rahmat Wahyudi",
+        url: "https://rahmatw.my.id",
+      },
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+    },
+    {
+      "@type": "Dataset",
+      "@id": `${baseUrl}/#dataset`,
+      name: "Dataset Wilayah Administratif Indonesia (38 Provinsi)",
+      description:
+        "Dataset terstruktur wilayah administratif Indonesia meliputi 38 provinsi, 514 kota/kabupaten, 7.201 kecamatan, dan 83.436 desa/kelurahan berdasarkan BPS & Kemendagri.",
+      url: baseUrl,
+      license: "https://opensource.org/licenses/MIT",
+      inLanguage: "id-ID",
+      spatialCoverage: {
+        "@type": "Place",
+        name: "Indonesia",
+      },
+      distribution: [
+        {
+          "@type": "DataDownload",
+          encodingFormat: "application/json",
+          contentUrl: `${baseUrl}/api/provinces`,
+        },
+      ],
+    },
+  ],
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -106,12 +159,14 @@ export default function RootLayout({
   return (
     <html lang="id" suppressHydrationWarning>
       <body className={inter.className}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <div className="flex flex-col min-h-screen">
             <Navbar />
-            <main className="flex-1">
-              {children}
-            </main>
+            <main className="flex-1">{children}</main>
             <Footer />
             <ScrollToTop />
           </div>
@@ -120,8 +175,3 @@ export default function RootLayout({
     </html>
   )
 }
-
-
-
-
-

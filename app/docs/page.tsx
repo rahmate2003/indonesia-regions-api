@@ -1,7 +1,24 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { RegionSelector } from "@/components/region-selector"
+
+export const metadata: Metadata = {
+  title: "Dokumentasi API",
+  description:
+    "Panduan lengkap endpoint REST API wilayah Indonesia: /api/provinces, /api/cities, /api/districts, dan /api/villages lengkap dengan contoh Fetch, Axios, dan demo interaktif.",
+  alternates: {
+    canonical: "/docs",
+  },
+  openGraph: {
+    title: "Dokumentasi API | Indonesia Regional API",
+    description:
+      "Dokumentasi lengkap endpoint REST API data 38 provinsi, kota/kabupaten, kecamatan, dan desa/kelurahan di Indonesia.",
+    url: "/docs",
+    type: "article",
+  },
+}
 
 export default function DocsPage() {
   return (
